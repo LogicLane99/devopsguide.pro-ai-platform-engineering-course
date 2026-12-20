@@ -1,0 +1,6 @@
+# Illustrative comparison only. Not a complete Terraform configuration.
+variable "name" { type = string }
+variable "model" { type = string }
+variable "size" { type = string }
+variable "replicas" { type = number }
+# Terraform would manage resources using provider configuration and state.

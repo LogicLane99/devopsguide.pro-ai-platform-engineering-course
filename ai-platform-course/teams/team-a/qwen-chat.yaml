@@ -1,0 +1,11 @@
+apiVersion: platform.example.com/v1alpha1
+kind: ModelEndpoint
+metadata:
+  name: qwen-chat
+  namespace: team-a
+  labels:
+    team: team-a
+spec:
+  model: Qwen/Qwen2.5-0.5B-Instruct
+  replicas: 1
+  size: small

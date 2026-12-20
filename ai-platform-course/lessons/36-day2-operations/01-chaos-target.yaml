@@ -1,0 +1,45 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: chaos-drill
+  annotations:
+    chaos-mesh.org/inject: enabled
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: chaos-demo
+  namespace: chaos-drill
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: chaos-demo
+  template:
+    metadata:
+      labels:
+        app: chaos-demo
+    spec:
+      containers:
+        - name: stand-in
+          image: nginx:1.30.7-alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: chaos-demo
+  namespace: chaos-drill
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: chaos-demo

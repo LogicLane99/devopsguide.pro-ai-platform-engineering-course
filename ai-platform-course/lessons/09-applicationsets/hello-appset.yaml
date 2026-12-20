@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: hello
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: prod
+  template:
+    metadata:
+      name: hello-{{ .env }}
+    spec:
+      project: default
+      source:
+        repoURL: http://course-git.argocd.svc.cluster.local/course.git
+        targetRevision: main
+        path: apps/hello/overlays/{{ .env }}
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: kust-{{ .env }}
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

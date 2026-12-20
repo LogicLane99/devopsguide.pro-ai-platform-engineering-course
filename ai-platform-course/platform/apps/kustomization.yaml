@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 10-foundation.yaml
+  - 30-gateway.yaml
+  - 35-policy.yaml
+  - 40-observability.yaml
+  - 45-agents.yaml
+  - 50-apis.yaml
+  - 60-teams.yaml

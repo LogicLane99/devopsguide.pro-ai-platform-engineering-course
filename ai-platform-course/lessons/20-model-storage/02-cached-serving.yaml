@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: qwen-chat
+  template:
+    metadata:
+      labels:
+        app: qwen-chat
+    spec:
+      containers:
+        - name: vllm
+          image: vllm/vllm-openai-cpu:v0.35.0-x86_64
+          args:
+            - --model
+            - /models/qwen
+            - --served-model-name
+            - qwen-chat
+            - --host
+            - 0.0.0.0
+            - --port
+            - '8000'
+            - --dtype
+            - float32
+            - --max-model-len
+            - '1024'
+            - --max-num-seqs
+            - '2'
+          env:
+            - name: VLLM_CPU_KVCACHE_SPACE
+              value: '1'
+          ports:
+            - name: http
+              containerPort: 8000
+          resources:
+            requests:
+              cpu: '2'
+              memory: 4Gi
+            limits:
+              cpu: '4'
+              memory: 8Gi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 120
+          volumeMounts:
+            - name: models
+              mountPath: /models
+              readOnly: true
+      volumes:
+        - name: models
+          persistentVolumeClaim:
+            claimName: models
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  selector:
+    app: qwen-chat
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8000

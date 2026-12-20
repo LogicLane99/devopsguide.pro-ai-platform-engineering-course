@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: healthcheck
+  namespace: kust-rollout
+spec:
+  metrics:
+    - name: hello-reachable
+      count: 3
+      interval: 10s
+      failureLimit: 0
+      provider:
+        job:
+          spec:
+            backoffLimit: 0
+            template:
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: check
+                    image: curlimages/curl:8.24.0
+                    command:
+                      - curl
+                      - -fsS
+                      - --max-time
+                      - '10'
+                      - http://hello-canary/

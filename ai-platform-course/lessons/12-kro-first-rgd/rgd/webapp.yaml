@@ -1,0 +1,87 @@
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: webapp
+spec:
+  schema:
+    apiVersion: v1alpha1
+    kind: WebApp
+    spec:
+      name: string | required=true
+      image: string | default="nginx:1.30.7-alpine"
+      replicas: integer | default=2 minimum=1 maximum=5
+      ingress:
+        enabled: boolean | default=false
+    status:
+      availableReplicas: ${deployment.status.availableReplicas}
+  resources:
+    - id: deployment
+      template:
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: ${schema.spec.name}
+          namespace: ${schema.metadata.namespace}
+        spec:
+          replicas: ${schema.spec.replicas}
+          selector:
+            matchLabels:
+              app: ${schema.spec.name}
+          template:
+            metadata:
+              labels:
+                app: ${schema.spec.name}
+            spec:
+              containers:
+                - name: web
+                  image: ${schema.spec.image}
+                  ports:
+                    - name: http
+                      containerPort: 80
+                  readinessProbe:
+                    httpGet:
+                      path: /
+                      port: http
+                  resources:
+                    requests:
+                      cpu: 50m
+                      memory: 32Mi
+                    limits:
+                      cpu: 200m
+                      memory: 128Mi
+    - id: service
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${schema.spec.name}
+          namespace: ${schema.metadata.namespace}
+        spec:
+          type: ClusterIP
+          selector: ${deployment.spec.selector.matchLabels}
+          ports:
+            - name: http
+              port: 80
+              targetPort: 80
+    - id: ingress
+      includeWhen:
+        - ${schema.spec.ingress.enabled}
+      template:
+        apiVersion: networking.k8s.io/v1
+        kind: Ingress
+        metadata:
+          name: ${schema.spec.name}
+          namespace: ${schema.metadata.namespace}
+        spec:
+          ingressClassName: traefik
+          rules:
+            - host: ${schema.spec.name}.localhost
+              http:
+                paths:
+                  - path: /
+                    pathType: Prefix
+                    backend:
+                      service:
+                        name: ${service.metadata.name}
+                        port:
+                          number: 80

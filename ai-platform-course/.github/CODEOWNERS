@@ -1,0 +1,5 @@
+# Replace placeholder teams with real organization team names before enforcement.
+# /platform/ @your-org/platform-engineers
+# /bootstrap/ @your-org/platform-engineers
+# /teams/team-a/ @your-org/team-a
+# /.github/ @your-org/platform-engineers

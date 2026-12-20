@@ -1,0 +1,26 @@
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: require-team-label
+spec:
+  validationActions:
+    - Deny
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: team
+          operator: Exists
+    resourceRules:
+      - apiGroups:
+          - platform.example.com
+        apiVersions:
+          - v1alpha1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - modelendpoints
+  validations:
+    - expression: has(object.metadata.labels) && 'team' in object.metadata.labels && object.metadata.labels.team
+        == object.metadata.namespace
+      message: Team label must match namespace.

@@ -1,0 +1,28 @@
+name: Lab problem
+description: Report a reproducible issue in a specific lesson
+title: "[Lab]: "
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Video and lesson number
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Platform and tool versions
+      description: Include OS, architecture and check-prereqs output.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps and expected vs actual outcome
+      description: Remove API keys, secrets and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted verify.sh output or relevant logs

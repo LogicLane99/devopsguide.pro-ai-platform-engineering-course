@@ -1,0 +1,92 @@
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: modelendpoint
+spec:
+  schema:
+    apiVersion: v1alpha1
+    kind: ModelEndpoint
+    group: platform.example.com
+    spec:
+      model: string | required=true
+      size: string | enum="small,medium,large" default="small"
+      replicas: integer | default=1 minimum=1 maximum=5
+    status:
+      url: http://${service.metadata.name}.${service.metadata.namespace}
+      availableReplicas: ${deployment.status.availableReplicas}
+  resources:
+    - id: config
+      template:
+        apiVersion: v1
+        kind: ConfigMap
+        metadata:
+          name: ${schema.metadata.name}-config
+          namespace: ${schema.metadata.namespace}
+        data:
+          MODEL_NAME: ${schema.spec.model}
+          index.html: '<h1>ModelEndpoint qwen-chat demonstration (not an LLM)</h1>
+
+            '
+    - id: deployment
+      template:
+        apiVersion: apps/v1
+        kind: Deployment
+        metadata:
+          name: ${schema.metadata.name}
+          namespace: ${schema.metadata.namespace}
+        spec:
+          replicas: ${schema.spec.replicas}
+          selector:
+            matchLabels:
+              app: ${schema.metadata.name}
+          template:
+            metadata:
+              labels:
+                app: ${schema.metadata.name}
+                team: ${schema.metadata.namespace}
+            spec:
+              containers:
+                - name: server
+                  image: nginx:1.30.7-alpine
+                  ports:
+                    - name: http
+                      containerPort: 80
+                  readinessProbe:
+                    httpGet:
+                      path: /
+                      port: http
+                  resources:
+                    requests:
+                      cpu: '${schema.spec.size == "small" ? "100m" : schema.spec.size == "medium" ? "200m" : "400m"}'
+                      memory: '${schema.spec.size == "small" ? "128Mi" : schema.spec.size == "medium" ? "256Mi" : "512Mi"}'
+                    limits:
+                      cpu: '${schema.spec.size == "small" ? "250m" : schema.spec.size == "medium" ? "500m" : "1"}'
+                      memory: '${schema.spec.size == "small" ? "256Mi" : schema.spec.size == "medium" ? "512Mi" : "1Gi"}'
+                  envFrom:
+                    - configMapRef:
+                        name: ${config.metadata.name}
+                  volumeMounts:
+                    - name: model-config
+                      mountPath: /usr/share/nginx/html
+                      readOnly: true
+              volumes:
+                - name: model-config
+                  configMap:
+                    name: ${config.metadata.name}
+                    items:
+                      - key: index.html
+                        path: index.html
+    - id: service
+      template:
+        apiVersion: v1
+        kind: Service
+        metadata:
+          name: ${schema.metadata.name}
+          namespace: ${schema.metadata.namespace}
+        spec:
+          type: ClusterIP
+          selector: ${deployment.spec.selector.matchLabels}
+          ports:
+            - name: http
+              port: 80
+              targetPort: 80

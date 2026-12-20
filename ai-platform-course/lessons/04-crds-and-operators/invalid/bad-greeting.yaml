@@ -1,0 +1,8 @@
+apiVersion: course.devops-guide.pro/v1
+kind: Greeting
+metadata:
+  name: bad
+  namespace: lab4
+spec:
+  message: Hello from a custom resource
+  repeat: 9

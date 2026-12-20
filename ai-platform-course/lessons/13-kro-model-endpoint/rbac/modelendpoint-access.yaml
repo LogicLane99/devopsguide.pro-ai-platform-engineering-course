@@ -1,0 +1,32 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: modelendpoint
+  namespace: team-a
+rules:
+  - apiGroups:
+      - platform.example.com
+    resources:
+      - modelendpoints
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
+      - delete
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: modelendpoint
+  namespace: team-a
+subjects:
+  - kind: Group
+    name: team-a-devs
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: modelendpoint
+  apiGroup: rbac.authorization.k8s.io

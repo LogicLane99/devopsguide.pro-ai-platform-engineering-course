@@ -1,0 +1,43 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: model-endpoints
+  namespace: monitoring
+spec:
+  groups:
+    - name: model-endpoints
+      rules:
+        - alert: ModelQueueBacklog
+          expr: sum by (namespace, pod) (vllm:num_requests_waiting) > 10
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Requests queue on {{ $labels.pod }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: model-endpoints-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: '1'
+data:
+  model-endpoints.json: '{"title": "Model endpoints", "schemaVersion": 39, "uid": "model-endpoints", "panels":
+    [{"type": "timeseries", "title": "Waiting requests", "id": 1, "gridPos": {"x": 0, "y": 0, "w": 12,
+    "h": 8}, "targets": [{"expr": "sum(vllm:num_requests_waiting)", "refId": "A"}]}]}'
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: chat-slo-rules
+  namespace: monitoring
+spec:
+  groups:
+    - name: chat-slo
+      rules:
+        - record: sli:availability:ratio_rate5m
+          expr: 1 - ((sum(rate(envoy_http_downstream_rq_xx{envoy_response_code_class="5"}[5m])) or vector(0))
+            / sum(rate(envoy_http_downstream_rq_total[5m])))
+        - record: sli:ttft:ratio_rate5m
+          expr: sum(rate(vllm:time_to_first_token_seconds_bucket{le="2.5"}[5m])) / sum(rate(vllm:time_to_first_token_seconds_count[5m]))

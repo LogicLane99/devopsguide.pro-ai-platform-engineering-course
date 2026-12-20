@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-rollout
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: http://course-git.argocd.svc.cluster.local/course.git
+    targetRevision: main
+    path: apps/rollout
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kust-rollout
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+  ignoreDifferences:
+    - group: ''
+      kind: Service
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash

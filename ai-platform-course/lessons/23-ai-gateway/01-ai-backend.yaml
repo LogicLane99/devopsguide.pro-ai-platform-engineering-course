@@ -1,0 +1,43 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  endpoints:
+    - fqdn:
+        hostname: qwen-chat.team-a.svc.cluster.local
+        port: 80
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIServiceBackend
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  schema:
+    name: OpenAI
+  backendRef:
+    name: qwen-chat
+    kind: Backend
+    group: gateway.envoyproxy.io
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: AIGatewayRoute
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  parentRefs:
+    - name: ai-gateway
+      namespace: gateway
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  rules:
+    - matches:
+        - headers:
+            - type: Exact
+              name: x-ai-eg-model
+              value: qwen-chat
+      backendRefs:
+        - name: qwen-chat

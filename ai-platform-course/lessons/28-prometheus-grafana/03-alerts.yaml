@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: model-endpoints
+  namespace: monitoring
+spec:
+  groups:
+    - name: model-endpoints
+      rules:
+        - alert: ModelQueueBacklog
+          expr: sum by (namespace, pod) (vllm:num_requests_waiting) > 10
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Requests queue on {{ $labels.pod }}

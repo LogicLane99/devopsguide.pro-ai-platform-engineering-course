@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: qwen-chat
+  template:
+    metadata:
+      labels:
+        app: qwen-chat
+    spec:
+      containers:
+        - name: stand-in
+          image: nginx:1.30.7-alpine
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  selector:
+    app: qwen-chat
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

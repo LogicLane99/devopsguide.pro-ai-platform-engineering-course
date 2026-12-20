@@ -1,0 +1,112 @@
+name: Lessons on kind
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      lesson:
+        description: Specific lesson number (1-37); leave empty for capstone.
+        required: false
+        type: string
+permissions:
+  contents: read
+jobs:
+  foundation:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: ["02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "18", "21", "22", "26", "33"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned kind, kubectl and Helm
+        run: bash scripts/install-ci-tools.sh
+      - name: Create isolated kind lab
+        run: make cluster
+      - name: Verify real cluster readiness
+        run: kubectl --context kind-ai-platform wait nodes --all --for=condition=Ready --timeout=120s
+      - name: Run implemented lesson
+        env:
+          LESSON: ${{ matrix.lesson }}
+        run: bash scripts/ci-lesson.sh "$LESSON"
+      - name: Capture cluster logs
+        if: failure()
+        run: bash scripts/collect-logs.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: kind-lesson-${{ matrix.lesson }}
+          path: artifacts/
+          if-no-files-found: warn
+      - name: Clean cluster
+        if: always()
+        run: make clean
+  heavy:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lesson: ["16", "19", "23", "35", "36"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned tools
+        run: bash scripts/install-ci-tools.sh
+      - name: Create isolated kind lab
+        run: make cluster
+      - name: Run implemented lesson or report manual requirement
+        env:
+          LESSON: ${{ matrix.lesson }}
+        run: bash scripts/ci-lesson.sh "$LESSON"
+      - name: Capture cluster logs
+        if: failure()
+        run: bash scripts/collect-logs.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: heavy-kind-lesson-${{ matrix.lesson }}
+          path: artifacts/
+          if-no-files-found: warn
+      - name: Clean cluster
+        if: always()
+        run: make clean
+  manual:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate selection
+        env:
+          LESSON: ${{ inputs.lesson }}
+        run: bash scripts/lesson-path.sh "${LESSON:-35}"
+      - name: Install pinned tools
+        run: bash scripts/install-ci-tools.sh
+      - name: Create cluster
+        run: make cluster
+      - name: Run chosen lesson
+        env:
+          LESSON: ${{ inputs.lesson }}
+        run: bash scripts/ci-lesson.sh "${LESSON:-35}"
+      - name: Capture cluster logs
+        if: failure()
+        run: bash scripts/collect-logs.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: manual-kind-lesson
+          path: artifacts/
+          if-no-files-found: warn
+      - name: Clean cluster
+        if: always()
+        run: make clean

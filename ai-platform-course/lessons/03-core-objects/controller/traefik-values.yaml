@@ -1,0 +1,11 @@
+ports:
+  web:
+    hostPort: 80
+service:
+  type: ClusterIP
+nodeSelector:
+  kubernetes.io/hostname: ai-platform-control-plane
+tolerations:
+  - key: node-role.kubernetes.io/control-plane
+    operator: Exists
+    effect: NoSchedule

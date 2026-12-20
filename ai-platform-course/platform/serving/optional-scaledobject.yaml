@@ -1,0 +1,18 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  scaleTargetRef:
+    name: qwen-chat-predictor
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://kube-prometheus-stack-prometheus.monitoring:9090
+        query: sum(vllm:num_requests_waiting{namespace="team-a"}) or vector(0)
+        threshold: '5'

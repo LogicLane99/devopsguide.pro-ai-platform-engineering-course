@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: course-git
+  namespace: argocd
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: course-git
+  template:
+    metadata:
+      labels:
+        app: course-git
+    spec:
+      initContainers:
+        - name: unpack
+          image: nginx:1.30.7-alpine
+          command:
+            - sh
+            - -ec
+            - tar -xzf /bundle/repo.tgz -C /out
+          volumeMounts:
+            - name: bundle
+              mountPath: /bundle
+              readOnly: true
+            - name: repo
+              mountPath: /out
+      containers:
+        - name: git-http
+          image: nginx:1.30.7-alpine
+          ports:
+            - containerPort: 80
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /course.git/info/refs
+              port: http
+          volumeMounts:
+            - name: repo
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+      volumes:
+        - name: bundle
+          configMap:
+            name: course-git-content
+        - name: repo
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: course-git
+  namespace: argocd
+spec:
+  selector:
+    app: course-git
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

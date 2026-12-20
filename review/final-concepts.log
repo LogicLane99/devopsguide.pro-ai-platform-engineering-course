@@ -1,0 +1,27 @@
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+bash scripts/verify-lesson.sh "1"
+PASS  No cluster checks — conceptual lesson; review the notes.
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+bash scripts/verify-lesson.sh "11"
+PASS  ModelEndpoint draft exists
+No cluster checks: design-only lesson; do not apply the draft before Video 13.
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+bash scripts/verify-lesson.sh "14"
+PASS  comparison notes and examples exist
+No cluster checks: concept comparison; optional kro experiment uses Video 13.
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+bash scripts/verify-lesson.sh "17"
+PASS  No cluster checks — conceptual lesson; review the notes.
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+bash scripts/verify-lesson.sh "33"
+[]
+PASS  No cluster checks: static allowlist review
+make: TMPDIR value /tmp: No such file or directory
+make: using default temporary directory '/tmp'
+bash scripts/verify-lesson.sh "37"
+PASS  No cluster checks — conceptual lesson; review the notes.

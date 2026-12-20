@@ -1,0 +1,25 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  parentRefs:
+    - name: ai-gateway
+      namespace: gateway
+  hostnames:
+    - models.localhost
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /team-a/qwen-chat
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              type: ReplacePrefixMatch
+              replacePrefixMatch: /
+      backendRefs:
+        - name: qwen-chat
+          port: 80

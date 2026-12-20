@@ -1,0 +1,10 @@
+apiVersion: kro.run/v1alpha1
+kind: WebApp
+metadata:
+  name: hello
+  namespace: team-a
+spec:
+  name: hello
+  replicas: 2
+  ingress:
+    enabled: true

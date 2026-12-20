@@ -1,0 +1,13 @@
+apiVersion: chaos-mesh.org/v1alpha1
+kind: PodChaos
+metadata:
+  name: kill-one
+  namespace: chaos-drill
+spec:
+  action: pod-kill
+  mode: one
+  selector:
+    namespaces:
+      - chaos-drill
+    labelSelectors:
+      app: chaos-demo

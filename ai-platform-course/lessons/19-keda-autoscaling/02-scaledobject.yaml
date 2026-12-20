@@ -1,0 +1,19 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: qwen-chat
+  namespace: team-a
+spec:
+  scaleTargetRef:
+    name: qwen-chat
+  minReplicaCount: 1
+  maxReplicaCount: 3
+  pollingInterval: 15
+  cooldownPeriod: 60
+  triggers:
+    - type: cron
+      metadata:
+        timezone: Etc/UTC
+        start: 0 0 * * *
+        end: 59 23 * * *
+        desiredReplicas: '2'

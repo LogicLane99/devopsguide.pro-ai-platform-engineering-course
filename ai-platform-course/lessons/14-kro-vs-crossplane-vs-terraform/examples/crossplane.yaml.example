@@ -1,0 +1,12 @@
+# Conceptual comparison only. This is not an applyable manifest.
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: modelendpoints.platform.example.com
+spec:
+  scope: Namespaced
+  group: platform.example.com
+  names:
+    kind: ModelEndpoint
+    plural: modelendpoints
+  # Define version schema and composition pipeline in a real Crossplane lab.
