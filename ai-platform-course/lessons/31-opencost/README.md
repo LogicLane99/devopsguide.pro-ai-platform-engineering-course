@@ -2,6 +2,8 @@
 
 Module: 7: Observability and cost | Level: Advanced | Estimated length: 25 minutes
 
+Watch: [Video 31](https://youtu.be/mKWDSNnd28o) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: manual-only — hardware, external dependency or long-running lab.
 

@@ -2,6 +2,8 @@
 
 Module: 1: Foundation | Level: Basic | Estimated length: 10 minutes
 
+Watch: [Video 1](https://youtu.be/OnPLOgD76WU) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: isolated lab candidate.
 

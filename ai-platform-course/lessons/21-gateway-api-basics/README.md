@@ -2,6 +2,8 @@
 
 Module: 5: Traffic | Level: Intermediate | Estimated length: 25 minutes
 
+Watch: [Video 21](https://youtu.be/fKYrIYqclZ4) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: isolated lab candidate.
 

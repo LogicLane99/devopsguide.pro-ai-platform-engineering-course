@@ -2,6 +2,8 @@
 
 Module: 3: Platform API | Level: Intermediate | Estimated length: 25 minutes
 
+Watch: [Video 13](https://youtu.be/uy9al5Udsf4) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: implemented — cluster testing pending.
 
 Tested with: KUBERNETES=v1.37.0; KIND=v0.33.0; KIND_NODE=kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5; KRO=v0.9.4; KRO_CHART=0.9.4; NGINX=1.30.7-alpine; date=not run

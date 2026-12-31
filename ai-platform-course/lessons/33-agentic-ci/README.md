@@ -2,6 +2,8 @@
 
 Module: 8: Agents | Level: Advanced | Estimated length: 25 minutes
 
+Watch: [Video 33](https://youtu.be/9hDolHm02i4) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: isolated lab candidate.
 

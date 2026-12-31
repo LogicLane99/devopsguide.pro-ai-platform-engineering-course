@@ -2,6 +2,8 @@
 
 Module: 10: Production | Level: Advanced | Estimated length: 20 minutes
 
+Watch: [Video 37](https://youtu.be/Uj33Y0opaHg) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: isolated lab candidate.
 

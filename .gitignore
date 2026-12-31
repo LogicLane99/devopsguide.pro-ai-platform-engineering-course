@@ -1,0 +1,7 @@
+# Keep course slide decks and review materials out of the public repository
+/presentations/
+/ai-platform-course-corrected-ppts/
+/youtube-descriptions.md
+/review/
+/ai-platform-course/docs/DECK_DISCREPANCIES.md
+/ai-platform-course/docs/DECISIONS.md

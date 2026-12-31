@@ -2,6 +2,8 @@
 
 Module: 9: Capstone and Day 2 | Level: Advanced | Estimated length: 25 minutes
 
+Watch: [Video 36](https://youtu.be/KbTGO7VNelA) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: manual-only — hardware, external dependency or long-running lab.
 

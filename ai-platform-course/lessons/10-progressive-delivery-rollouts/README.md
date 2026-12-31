@@ -2,6 +2,8 @@
 
 Module: 2: GitOps and delivery | Level: Intermediate | Estimated length: 15 minutes
 
+Watch: [Video 10](https://youtu.be/IJmu47eNV_U) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: implemented — cluster testing pending.
 
 Tested with: KUBERNETES=v1.37.0; KIND=v0.33.0; KIND_NODE=kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5; ARGOCD=v3.6.7; ROLLOUTS=v1.11.0; NGINX=1.30.7-alpine; CURL_IMAGE=8.24.0; date=not run

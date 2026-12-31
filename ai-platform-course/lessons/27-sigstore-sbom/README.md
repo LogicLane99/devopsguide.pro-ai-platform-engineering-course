@@ -2,6 +2,8 @@
 
 Module: 6: Security | Level: Advanced | Estimated length: 25 minutes
 
+Watch: [Video 27](https://youtu.be/6oMcfnE1i_Y) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: manual-only — hardware, external dependency or long-running lab.
 

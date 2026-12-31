@@ -2,6 +2,8 @@
 
 Module: 4: Serving and scheduling | Level: Intermediate | Estimated length: 25 minutes
 
+Watch: [Video 18](https://youtu.be/QewLTva5dEA) · [Full playlist](https://www.youtube.com/playlist?list=PLEhqBfmPLCDA)
+
 Status: reconstructed — integration testing pending.
 CI: isolated lab candidate.
 
