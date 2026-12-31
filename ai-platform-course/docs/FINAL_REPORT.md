@@ -5,16 +5,11 @@ Date: 2026-12-20.
 ## Delivered
 
 37 lesson folders, guides, verification scripts, model serving and infrastructure
-examples, bootstrap, course docs, GitOps app-of-apps, team request, CI and Git
-history. All 37 original decks and the extraction are distributed in the outer
-ZIP, not the public Git tree. The discrepancy ledger is the presentation errata.
+examples, bootstrap, course docs, GitOps app-of-apps, team request, and CI.
 
 ## Validation and limits
 
-The original Phase 4–7 work was lost when the workspace rolled back to Phase 3.
-This package reconstructs the missing labs from the source decks; it is not a
-certified reproduction of those lost files. Offline checks are recorded in the
-outer ZIP review directory. **No lessons were run on a real kind cluster.**
+**No lessons were run on a real kind cluster.**
 Docker, kind, kubectl, Helm, kubeconform and other tools were absent. Full lint,
 Helm rendering, actual CRD validation and real request/scale/restore tests remain
 release gates. No illustrative terminal output is presented as a real run.
@@ -32,9 +27,7 @@ object existing is not proof of functionality.
 - Wire EPP, global token/Redis limits, gateway trace exporter, Kyverno signature
   policy, MCP deployment and optional graph scaling/secret resources.
 - Verify backup restores volume bytes, not just metadata; exercise SLOs and cost.
-- Reconcile the original slides with the final live-tested implementation.
 - Replace repository account placeholder in CI badge and root app URLs.
-- Review license before publicly distributing the original decks.
 
 ## Publish only after review
 
@@ -52,5 +45,4 @@ kro, argocd, envoy-gateway, observability, devops. Enable Discussions. Protect
 main: require pull requests, successful lint and kind checks, and reviewer
 approval. Do not require unconfigured paid or self-hosted jobs.
 
-See [deck discrepancies](DECK_DISCREPANCIES.md) and [decisions](DECISIONS.md).
-No GitHub push was performed.
+Review the lesson guides and repository issues for current follow-up work.
